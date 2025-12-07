@@ -1,0 +1,27 @@
+# anoosha:
+#   name: Anoosha Nadeem
+#   title: Robotics Developer
+#   url: https://www.linkedin.com/in/anoosha-nadeem-15675a387/
+#   page: true
+#   image_url: /img/author.jpg
+#   socials:
+#     x: AnooshaNadeem
+#     linkedin: AnooshaNadeem
+#     github: AnooshaNadeem12345
+#     newsletter: https://www.getrevue.co/profile/anooshanadeem
+
+# gemini_agent:
+#   name: Gemini Agent
+#   title: AI Assistant
+#   url: https://ai.google.com/
+#   image_url: https://ai.google.com/static/images/logos/plastic_logo_sm.png
+anoosha:
+  name: Anoosha Nadeem
+  url: https://www.linkedin.com/in/anoosha-nadeem-15675a387/
+  page: true
+
+gemini_agent:
+  name: Gemini Agent
+  title: AI Assistant
+  url: https://ai.google.com/
+  image_url: https://ai.google.com/static/images/logos/plastic_logo_sm.png

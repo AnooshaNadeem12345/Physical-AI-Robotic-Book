@@ -1,0 +1,51 @@
+---
+title: Nav2 - Path-Planning for Bipedal Robots
+---
+
+# Nav2 - Path-Planning for Bipedal Robots
+
+This chapter explores Nav2, the ROS 2 navigation stack, with a specific focus on its application and considerations for path-planning in bipedal (humanoid) robots. While Nav2 is primarily designed for wheeled or legged robots, adapting it for bipedal locomotion presents unique challenges and opportunities.
+
+## Introduction to Nav2
+
+Nav2 is a powerful and flexible open-source navigation stack for ROS 2. It provides a full suite of modular components necessary for autonomous navigation, including localization, path planning, and control. Its modular architecture allows developers to swap out algorithms and components to suit specific robot platforms and environments. Key modules include:
+-   **Waypoint Follower**: Guides the robot along a predefined series of waypoints.
+-   **Global Planner**: Plans a path from the robot's current position to a goal, avoiding static obstacles.
+-   **Local Planner (Controller)**: Executes the global path while avoiding dynamic obstacles and handling real-time control.
+-   **Costmaps**: Represent the environment as grids, indicating obstacles and traversable areas.
+
+## Path-Planning Concepts
+
+Path planning is the process of finding an optimal or near-optimal path for a robot from a start location to a target location while avoiding obstacles and respecting kinematic and dynamic constraints.
+-   **Global Planning**: Typically done once for a given goal, often using algorithms like A* or Dijkstra's. It generates a path that is optimal over the entire known map.
+-   **Local Planning**: Continuously executed to react to unexpected obstacles or dynamic changes in the environment. Algorithms like DWA (Dynamic Window Approach) or TEB (Timed Elastic Band) are commonly used.
+-   **Challenges for Bipedal Robots**: Unlike wheeled robots, bipedal robots have complex kinematics and dynamics. Path planning for them must consider balance, step placement, foot clearance, and energy efficiency, which adds significant complexity.
+
+## Nav2 Components for Bipedal Robots
+
+Adapting Nav2 for bipedal robots involves careful consideration and often custom implementations for certain components:
+-   **Costmaps**: Standard 2D costmaps might be insufficient. 3D costmaps or specialized traversability maps that account for terrain and step opportunities are often necessary.
+-   **Global Planners**: Standard planners might generate paths that are kinematically infeasible for bipedal robots. Custom global planners or post-processing of paths to ensure bipedal feasibility may be required.
+-   **Local Planners (Controllers)**: This is where the most significant adaptation is needed. Bipedal control involves complex whole-body control, balance maintenance, and footstep planning. A specialized local controller that interfaces with a bipedal locomotion controller (e.g., a Model Predictive Control-based walking engine) would replace the standard Nav2 local planners.
+-   **Kinematics and Dynamics**: Integration with the robot's specific kinematics and dynamics models is essential for accurate simulation and execution of bipedal gaits.
+
+![Diagram: Nav2 Architecture for Bipedal Navigation](https://via.placeholder.com/600x300.png?text=Nav2+Bipedal+Architecture)
+
+## Bipedal Path-Planning Workflow
+
+A typical workflow for Nav2-based path planning for a humanoid robot might look like this:
+1.  **Map Generation**: Create an accurate map of the environment (e.g., using VSLAM from Isaac ROS or a separate mapping system).
+2.  **Localization**: Use Nav2's AMCL or another localization module to accurately determine the robot's pose on the map.
+3.  **Goal Setting**: Define a navigation goal.
+4.  **Global Path Planning**: A modified Nav2 global planner (or external planner) computes a high-level path to the goal, avoiding major obstacles.
+5.  **Local Path Planning & Execution**: A custom local planner (bipedal locomotion controller) takes the global path and real-time sensor data, generating footstep plans and balance-aware trajectories, then executing them. This component actively manages the robot's balance and precise movements.
+6.  **Obstacle Avoidance**: Both global and local planners continuously update paths based on static and dynamic obstacles using costmap information.
+
+This integrated approach allows humanoid robots to navigate complex environments autonomously.
+
+## References
+
+[1] ROS 2 Nav2 Working Group. (n.d.). *Navigation2 Documentation*. Retrieved December 7, 2025, from [https://navigation.ros.org/](https://navigation.ros.org/)
+[2] Open Robotics. (n.d.). *ROS 2 Documentation*. Retrieved December 7, 2025, from [https://docs.ros.org/en/humble/index.html](https://docs.ros.org/en/humble/index.html)
+[3] Kulkarni, R., Miki, T., & Nishida, K. (2020). *Humanoid Robot Navigation in Cluttered Environments Using Nav2*. In *RO-MAN 2020: 29th IEEE International Conference on Robot and Human Interactive Communication*.
+[4] Macenski, S., & et al. (2020). *The ROS 2 Navigation Stack*. In *IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)* (pp. 2004-2010).

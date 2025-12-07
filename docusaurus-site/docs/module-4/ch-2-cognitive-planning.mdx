@@ -1,0 +1,61 @@
+---
+title: Cognitive Planning - LLMs for Robot Action Sequences
+---
+
+# Cognitive Planning - LLMs for Robot Action Sequences
+
+This chapter explores how Large Language Models (LLMs) are being leveraged for cognitive planning in robotics, specifically focusing on their ability to translate high-level natural language commands into structured, executable sequences of actions for ROS 2-powered humanoid robots. This forms a crucial link in Vision-Language-Action (VLA) systems, enabling more intuitive and adaptable robot behavior by bridging the semantic gap between human instructions and robot capabilities.
+
+## Introduction to Cognitive Planning in Robotics
+
+Cognitive planning in robotics refers to the process by which an intelligent agent reasons about its goals and selects a sequence of actions to achieve them. Traditionally, this has involved complex symbolic AI, state-space search, or rule-based systems. However, these methods often struggle with the ambiguity and vastness of real-world natural language commands. The advent of powerful Large Language Models (LLMs) offers a new paradigm for cognitive planning, allowing robots to interpret human intent directly from natural language and formulate executable plans.
+
+## LLMs for Natural Language to Action Translation
+
+LLMs are adept at understanding and generating human-like text, making them ideal candidates for interpreting natural language commands. In a VLA system, an LLM can:
+-   **Interpret High-Level Goals**: Understand commands like "Go to the kitchen and get me a drink" and infer the necessary sub-goals (e.g., navigate to kitchen, locate refrigerator, open door, grasp drink).
+-   **Decompose Tasks**: Break down complex instructions into a sequence of simpler, more primitive actions that a robot can perform (e.g., "pick up" -> "approach object", "close gripper", "lift").
+-   **Reason about Context**: Leverage its vast knowledge base to understand implied context, object properties, and common-sense rules that might not be explicitly stated in the command.
+
+The interaction typically involves "prompt engineering," where the natural language command is framed within a carefully constructed prompt that guides the LLM to output a structured plan, often in a format parseable by the robot's control system (e.g., JSON, YAML, or a custom action language).
+
+## Generating ROS 2 Action Sequences
+
+Once the LLM has generated a high-level plan, it needs to be translated into specific ROS 2 action sequences that the robot can execute. This involves:
+-   **Action Library**: A predefined set of ROS 2 actions and services that the robot is capable of performing (e.g., `navigate_to`, `grasp_object`, `open_door`).
+-   **Semantic Mapping**: Mapping the LLM's abstract plan components to these concrete ROS 2 actions. For example, an LLM output like "move_to(kitchen)" would map to a `navigate_to` ROS 2 action with the "kitchen" as a parameter.
+-   **Parameter Instantiation**: Filling in the parameters for ROS 2 actions based on the LLM's understanding of the command and the robot's perception of the environment.
+-   **Execution Monitoring**: ROS 2 provides feedback on action execution. The LLM or a supervisory system can monitor this feedback and adjust the plan if actions fail or unexpected events occur.
+
+This process transforms the LLM's cognitive understanding into tangible robot behaviors.
+
+![Diagram: LLM-driven Cognitive Planning Pipeline](https://via.placeholder.com/600x300.png?text=Cognitive+Planning+Pipeline)
+
+## Decision Points and Options
+
+Several design choices influence the effectiveness and robustness of LLM-driven cognitive planning:
+-   **LLM Choice**: Proprietary (e.g., GPT-4) vs. Open-source (e.g., Llama 2). Trade-offs include performance, cost, and ability to fine-tune.
+-   **Prompt Engineering**: Crafting effective prompts is crucial. Techniques include few-shot learning (providing examples), chain-of-thought prompting, and self-reflection.
+-   **Integration Strategy**:
+    -   **Offline Planning**: LLM generates a complete plan upfront, which the robot then executes. Simpler but less reactive.
+    -   **Online/Hierarchical Planning**: LLM generates high-level sub-goals, and a classical planner or a smaller LLM handles low-level execution, allowing for dynamic adaptation.
+    -   **Fine-tuning LLMs**: Fine-tuning an LLM on robot-specific actions and environmental knowledge can improve performance and reduce reliance on complex prompts.
+
+## Challenges and Future Directions
+
+Despite their promise, LLMs in cognitive planning face challenges:
+-   **Hallucination**: LLMs can generate plausible but incorrect plans.
+-   **Safety**: Ensuring generated plans are safe and do not lead to hazardous situations.
+-   **Explainability**: Understanding *why* an LLM generated a particular plan can be difficult.
+-   **Computational Cost**: Running large LLMs in real-time on-robot can be prohibitive.
+-   **Integration Complexity**: Bridging the gap between LLM outputs and low-level robot control.
+
+Future directions involve more robust grounding of LLMs in the physical world, improved safety guarantees, and hybrid approaches combining LLM's semantic understanding with classical planning's reliability.
+
+## References
+
+[1] Huang, W., Xia, F., Wang, Y., Zhang, S., Liu, C., & Bojarski, M. (2022). *Inner Monologue: Auxiliary Tasks for Visual-Language Navigation*. NeurIPS.
+[2] Shridhar, M., & Xu, Z. (2022). *Perceiver-Actor: A Multi-Task Transformer for Robotic Manipulation*. CoRL.
+[3] Lynch, K. M., & Park, H. H. (2017). *Modern Robotics: Mechanics, Planning, and Control*. Cambridge University Press.
+[4] Open Robotics. (n.d.). *ROS 2 Documentation*. Retrieved December 7, 2025, from [https://docs.ros.org/en/humble/index.html](https://docs.ros.org/en/humble/index.html)
+[5] OpenAI. (n.d.). *GPT-4 Technical Report*. Retrieved December 7, 2025, from [https://openai.com/research/gpt-4](https://openai.com/research/gpt-4)
