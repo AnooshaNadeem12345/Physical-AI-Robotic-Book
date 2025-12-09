@@ -1,0 +1,21 @@
+{
+  "name": "bookk",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+   "type": "module",
+  "scripts": {
+    "start": "node docusaurus-site/index.js",
+  "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "dependencies": {
+    "docusaurus": "^2.4.0",
+    "docusaurus-lunr-search": "^1.2.3",
+    "prism-react-renderer": "^1.3.5",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC"
+}
